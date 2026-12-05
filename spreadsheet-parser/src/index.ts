@@ -3,8 +3,8 @@ import { readFileSync } from "node:fs";
 const makeLetterArray = () =>
   new Array(25).fill("").map((_, i) => String.fromCharCode(i + 65));
 
-const resolveReference = (p: string, grid: string[][][]) => {
-  const pos = refToIndex(p);
+const resolveReference = (p: string, grid: string[][][], letters: string[]) => {
+  const pos = refToIndex(p, letters);
   if (pos) {
     if (pos[0] && pos[1]) {
       return grid[pos[0]]?.[pos[1]];
@@ -13,7 +13,7 @@ const resolveReference = (p: string, grid: string[][][]) => {
   return;
 };
 
-const refToIndex = (r: string) => {
+const refToIndex = (r: string, letters: string[]) => {
   if (letters.includes(r.charAt(0).toUpperCase())) {
     const tokens = r.split("");
     let foundSeparator = false;
@@ -24,6 +24,9 @@ const refToIndex = (r: string) => {
       if (char && letters.includes(char)) {
         alpha.push(char);
       } else {
+        if (char) {
+          tokens.unshift(char);
+        }
         foundSeparator = true;
       }
     }
@@ -32,7 +35,7 @@ const refToIndex = (r: string) => {
       alpha.reduce((p, c, i) => {
         return p + letters.indexOf(c) + i * letters.length;
       }, 0),
-      parseInt(tokens.join(""), 10),
+      parseInt(tokens.join(""), 10) - 1,
     ];
   }
 
@@ -57,10 +60,41 @@ const parseInputToGrid = (inputCsv: string) => {
   return g;
 };
 
+const resolveCell = (cell: string[], grid: string[][][]) => {
+  const operators = ["+"];
+
+  const stack = [...cell];
+
+  while (stack.length > 1) {
+    const a = parseFloat(stack.shift() || "");
+    const b = parseFloat(stack.shift() || "");
+    const operator = stack.shift() || "";
+    console.log({ a, b, operator });
+
+    if (!operators.includes(operator)) {
+      return "#ERR";
+    }
+
+    let result = NaN;
+    switch (operator) {
+      case "+":
+        result = a + b;
+    }
+
+    if (isNaN(result)) {
+      return "#ERR";
+    }
+
+    stack.unshift(result.toString());
+  }
+
+  return stack.pop() || "#ERR";
+};
+
 const resolveGrid = (grid: string[][][]) => {};
 
-function main() {
-  const input = readFileSync("data/test-1-input.csv", "utf-8");
+function parseAndResolveCsv(inputFile: string) {
+  const input = readFileSync(inputFile, "utf-8");
 
   const letters = makeLetterArray();
   const grid = parseInputToGrid(input);
@@ -74,5 +108,14 @@ function main() {
 }
 
 if (import.meta.main) {
-  main();
+  parseAndResolveCsv("data/test-1-input.csv");
 }
+
+export {
+  parseInputToGrid,
+  refToIndex,
+  resolveCell,
+  resolveReference,
+  resolveGrid,
+  parseAndResolveCsv,
+};
