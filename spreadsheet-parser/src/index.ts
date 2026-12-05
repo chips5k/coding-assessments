@@ -5,12 +5,18 @@ const makeLetterArray = () =>
 
 const resolveReference = (p: string, grid: string[][][], letters: string[]) => {
   const pos = refToIndex(p, letters);
+
   if (pos) {
-    if (pos[0] && pos[1]) {
-      return grid[pos[0]]?.[pos[1]];
+    if (pos[0] !== undefined && pos[1] !== undefined) {
+      const resolved = grid[pos[0]]?.[pos[1]];
+      if (resolved !== undefined) {
+        return resolved;
+      }
     }
+    return ["#ERR"];
   }
-  return;
+
+  return [p];
 };
 
 const refToIndex = (r: string, letters: string[]) => {
@@ -39,7 +45,7 @@ const refToIndex = (r: string, letters: string[]) => {
     ];
   }
 
-  return;
+  return null;
 };
 
 const parseInputToGrid = (inputCsv: string) => {
@@ -60,35 +66,70 @@ const parseInputToGrid = (inputCsv: string) => {
   return g;
 };
 
-const resolveCell = (cell: string[], grid: string[][][]) => {
-  const operators = ["+"];
+const resolveCell = (cell: string[], grid: string[][][], letters: string[]) => {
+  const operators = ["+", "-", "/", "*"];
 
+  // clone to avoid modifying ref
   const stack = [...cell];
 
+  // work through the expression until we are left with a single result
   while (stack.length > 1) {
-    const a = parseFloat(stack.shift() || "");
-    const b = parseFloat(stack.shift() || "");
-    const operator = stack.shift() || "";
-    console.log({ a, b, operator });
+    // subprocess to locate first operator, e.g in cases lik 1 2 + 3 4 +, we have intermediate steps like 3 3 4 + that need to be handled
+    const evalStack = [];
+    let operator = "";
+    while (operator === "" && stack.length > 0) {
+      const n = stack.shift();
+      if (n === undefined) {
+        return "#ERR";
+      }
+
+      if (operator === "" && operators.includes(n)) {
+        operator = n;
+      } else {
+        const resolved = resolveReference(n, grid, letters);
+        let result = resolved[0];
+        if (resolved.length > 1) {
+          result = resolveCell(resolved, grid, letters);
+        }
+        evalStack.push(parseFloat(result || ""));
+      }
+    }
 
     if (!operators.includes(operator)) {
       return "#ERR";
     }
 
+    const b = evalStack.pop() || NaN;
+    const a = evalStack.pop() || NaN;
+
     let result = NaN;
     switch (operator) {
       case "+":
         result = a + b;
+        break;
+      case "-":
+        result = a - b;
+        break;
+      case "/":
+        result = a / b;
+        break;
+      case "*":
+        result = a * b;
+        break;
     }
 
     if (isNaN(result)) {
       return "#ERR";
     }
 
-    stack.unshift(result.toString());
+    evalStack.unshift(result);
+
+    stack.unshift(...evalStack.map((n) => n.toString()));
   }
 
-  return stack.pop() || "#ERR";
+  const result = stack.pop();
+
+  return result;
 };
 
 const resolveGrid = (grid: string[][][]) => {};

@@ -70,9 +70,69 @@ describe("resolveCell", () => {
       input: ["1", "2", "+", "1", "+"],
       expected: "4",
     },
-  ])("resolves $input to $expected", ({ input, expected }) => {
-    expect(resolveCell(input, [])).toEqual(expected);
-  });
+    {
+      input: ["0.45", "0.01", "/", "2", "0.3", "*", "-"],
+      expected: "-44.4",
+    },
+  ])(
+    "resolves standard rpn expressions: $input to $expected",
+    ({ input, expected }) => {
+      expect(resolveCell(input, [], [])).toEqual(expected);
+    },
+  );
+
+  it.each([
+    {
+      input: ["3", "A2", "*"],
+      grid: [[["3", "A2", "*"], ["10"]]],
+      expected: "30",
+    },
+    {
+      input: ["3", "A2", "*"],
+      grid: [
+        [
+          ["3", "A2", "*"],
+          ["10", "12", "+"],
+        ],
+      ],
+      expected: "66",
+    },
+    {
+      label: "(Recursive)",
+      input: ["3", "A2", "*"],
+      grid: [
+        [
+          ["3", "A2", "*"],
+          ["10", "A1", "+"],
+        ],
+      ],
+      expected: "#REF",
+    },
+    {
+      label: "(Recursive)",
+      input: ["3", "A1", "*"],
+      grid: [
+        [
+          ["3", "A1", "*"],
+          ["10", "12", "+"],
+        ],
+      ],
+      expected: "#REF",
+    },
+    {
+      label: "(Out of bounds)",
+      input: ["3", "AA44", "*"],
+      grid: [[["3", "AA44", "*"]]],
+      expected: "#OOB",
+    },
+  ])(
+    "resolves rpn expressions containing cell references: $input to $expected $label",
+    ({ input, expected, grid }) => {
+      expect(resolveCell(input, grid, ["A", "B", "C", "D", "E"])).toEqual(
+        expected,
+      );
+    },
+  );
 });
 
 describe("resolveGrid", () => {
