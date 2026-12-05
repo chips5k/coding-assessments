@@ -1,10 +1,12 @@
 import React, { Component } from 'react';
-import Typography from 'material-ui/Typography';
+import Typography from '@mui/material/Typography';
 import { Link } from 'react-router-dom';
-import Button from 'material-ui/Button';
-import Card, {CardContent, CardActions} from 'material-ui/Card';
-import TextField from 'material-ui/TextField';
-import {FormGroup} from 'material-ui/Form';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardContent from '@mui/material/CardContent';
+import CardActions from '@mui/material/CardActions';
+import TextField from '@mui/material/TextField';
+import FormGroup from '@mui/material/FormGroup';
 
 
 export default class PayeeForm extends Component {
@@ -27,7 +29,7 @@ export default class PayeeForm extends Component {
             <form onSubmit={this.handleSubmit}>
                 <Card>
                     <CardContent>
-                        <Typography type="title" style={{marginBottom: '1rem'}}>Payee Details</Typography>
+                        <Typography variant="h6" style={{marginBottom: '1rem'}}>Payee Details</Typography>
                         <FormGroup>
                             <TextField label="First Name" type="text" defaultValue={data.firstName} inputRef={(input) => this.firstName = input} name="firstName" placeholder="Enter first name..." />
                         </FormGroup>
@@ -44,7 +46,7 @@ export default class PayeeForm extends Component {
                             <TextField  label="super Rate" type="text" defaultValue={data.superRate} inputRef={(input) => this.superRate = input} name="superRate" placeholder="Enter super rate..." />
                         </FormGroup>
 
-                        <Typography type="title" style={{marginTop: '1.5rem', marginBottom: '1rem'}}>Payment Details</Typography>
+                        <Typography variant="h6" style={{marginTop: '1.5rem', marginBottom: '1rem'}}>Payment Details</Typography>
                         <FormGroup>
                             <TextField
                               id="date"

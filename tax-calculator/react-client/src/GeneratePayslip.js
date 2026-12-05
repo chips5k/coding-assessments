@@ -1,9 +1,11 @@
 import React, { Component } from 'react';
 import Payslip from './Payslip';
-import { CircularProgress } from 'material-ui/Progress';
+import CircularProgress from '@mui/material/CircularProgress';
 import { Link } from 'react-router-dom';
-import Card, {CardHeader, CardContent} from 'material-ui/Card';
-import Button from 'material-ui/Button';
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import CardContent from '@mui/material/CardContent';
+import Button from '@mui/material/Button';
 export default class GeneratePayslip extends Component {
 
 	constructor(props) {
@@ -78,7 +80,7 @@ export default class GeneratePayslip extends Component {
 					: null
 				}
     			{this.state.payslip ? <Payslip payslip={this.state.payslip} /> : null}
-    			{this.state.errors.length && !this.state.loading ? <Button raised color="primary" component={Link} onClick={this.props.onClickBack} to="/payees" style={{marginTop: '1rem'}}>Back</Button> : null}
+    			{this.state.errors.length && !this.state.loading ? <Button variant="contained" color="primary" component={Link} onClick={this.props.onClickBack} to="/payees" style={{marginTop: '1rem'}}>Back</Button> : null}
     		</div>
     	);
     }

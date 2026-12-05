@@ -4,25 +4,24 @@
   "private": true,
   "scripts": {
     "start": "./node_modules/.bin/cross-env node ./bin/www",
-    "dev": "./node_modules/.bin/cross-env PORT=3001 nodemon ./bin/www",
-    "test": "./node_modules/.bin/mocha \"./app/**/*.spec.js\"",
+    "dev": "./node_modules/.bin/cross-env PORT=3001 node --watch ./bin/www",
+    "test": "./node_modules/.bin/vitest run --globals app/specs",
     "build-client": "cd react-client && npm install && npm run build",
     "postinstall": "npm run build-client"
   },
   "dependencies": {
-    "body-parser": "~1.17.1",
-    "cookie-parser": "~1.4.3",
-    "cross-env": "^5.0.5",
-    "debug": "~2.6.3",
-    "express": "~4.15.2",
-    "jade": "~1.11.0",
-    "morgan": "~1.8.1",
-    "serve-favicon": "~2.4.2"
+    "body-parser": "^1.20.3",
+    "cookie-parser": "^1.4.7",
+    "cross-env": "^7.0.3",
+    "debug": "^4.4.0",
+    "express": "^4.21.2",
+    "morgan": "^1.10.0",
+    "pug": "^3.0.3",
+    "serve-favicon": "^2.5.0"
   },
   "devDependencies": {
-    "chai": "^4.1.1",
-    "mocha": "^3.5.0",
-    "nodemon": "^1.11.0"
+    "chai": "^4.5.0",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=8.4.0"

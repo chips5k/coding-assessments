@@ -1,12 +1,19 @@
 import React, { Component } from 'react';
 import {withRouter} from "react-router-dom";
 import { Link } from 'react-router-dom';
-import Dialog, { DialogActions, DialogContent, DialogTitle } from 'material-ui/Dialog';
-import Table, { TableBody, TableCell, TableHead, TableRow } from 'material-ui/Table';
-import Paper from 'material-ui/Paper';
-import { CircularProgress } from 'material-ui/Progress';
-import TextField from 'material-ui/TextField';
-import Button from 'material-ui/Button';
+import Dialog from '@mui/material/Dialog';
+import DialogActions from '@mui/material/DialogActions';
+import DialogContent from '@mui/material/DialogContent';
+import DialogTitle from '@mui/material/DialogTitle';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import Paper from '@mui/material/Paper';
+import CircularProgress from '@mui/material/CircularProgress';
+import TextField from '@mui/material/TextField';
+import Button from '@mui/material/Button';
 
 class Payees extends Component {
 
@@ -78,8 +85,8 @@ class Payees extends Component {
                         <TableRow>
                             <TableCell>First Name</TableCell>
                             <TableCell>LastName</TableCell>
-                            <TableCell numeric>Annual Salary</TableCell>
-                            <TableCell numeric>Super Rate</TableCell>
+                            <TableCell align="right">Annual Salary</TableCell>
+                            <TableCell align="right">Super Rate</TableCell>
                         </TableRow>
                     </TableHead>
                     <TableBody>
@@ -88,8 +95,8 @@ class Payees extends Component {
                                 <TableRow hover key={i} onClick={this.selectPayee.bind(this, n)}>
                                     <TableCell>{n.firstName}</TableCell>
                                     <TableCell>{n.lastName}</TableCell>
-                                    <TableCell numeric>{n.annualSalary}</TableCell>
-                                    <TableCell numeric>{n.superRate}</TableCell>
+                                    <TableCell align="right">{n.annualSalary}</TableCell>
+                                    <TableCell align="right">{n.superRate}</TableCell>
                                 </TableRow>
                             );
                         })}
@@ -104,7 +111,7 @@ class Payees extends Component {
                 <div className="spacer"></div>
                 <Paper>{content}</Paper>
 
-                <Button raised component={Link} to="/" style={{marginTop: '1.5rem'}}>Cancel</Button>
+                <Button variant="contained" component={Link} to="/" style={{marginTop: '1.5rem'}}>Cancel</Button>
                 <Dialog open={this.state.paymentDateDialogOpen && this.state.selectedPayee !== null}>
                     <DialogTitle>Confirm Payslip Generation</DialogTitle>
                         <DialogContent>

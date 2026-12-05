@@ -4,11 +4,11 @@ import {
     Route,
     Link
 } from 'react-router-dom'
-import AppBar from 'material-ui/AppBar';
-import Toolbar from 'material-ui/Toolbar';
-import Typography from 'material-ui/Typography';
-import IconButton from 'material-ui/IconButton';
-import HomeIcon  from 'material-ui-icons/Home';
+import AppBar from '@mui/material/AppBar';
+import Toolbar from '@mui/material/Toolbar';
+import Typography from '@mui/material/Typography';
+import IconButton from '@mui/material/IconButton';
+import HomeIcon from '@mui/icons-material/Home';
 
 import Home from './Home';
 import Payees from './Payees';
@@ -26,10 +26,10 @@ class App extends Component {
                     <div className="root">
                         <AppBar position="static">
                             <Toolbar disableGutters>
-                                <IconButton component={Link} to="/" className="homeButton" color="contrast" aria-label="Menu">
+                                <IconButton component={Link} to="/" className="homeButton" color="inherit" aria-label="Menu">
                                     <HomeIcon  />
                                 </IconButton>
-                                <Typography component={Link} to="/" type="title" color="inherit" className="flex title">
+                                <Typography component={Link} to="/" variant="h6" color="inherit" className="flex title">
                                     Payroll Sample Application
                                 </Typography>
                             </Toolbar>

@@ -1,8 +1,11 @@
 import React, { Component } from 'react';
 import { Link } from 'react-router-dom';
-import Card, {CardHeader, CardContent, CardActions} from 'material-ui/Card';
-import Button from 'material-ui/Button';
-import Divider from 'material-ui/Divider';
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import CardContent from '@mui/material/CardContent';
+import CardActions from '@mui/material/CardActions';
+import Button from '@mui/material/Button';
+import Divider from '@mui/material/Divider';
 import moment from 'moment';
 import format from 'format-number';
 

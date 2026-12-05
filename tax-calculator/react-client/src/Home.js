@@ -1,8 +1,11 @@
 import React, { Component } from 'react';
-import Typography from 'material-ui/Typography';
+import Typography from '@mui/material/Typography';
 import { Link } from 'react-router-dom';
-import Button from 'material-ui/Button';
-import Card, {CardHeader, CardContent, CardActions} from 'material-ui/Card';
+import Button from '@mui/material/Button';
+import Card from '@mui/material/Card';
+import CardHeader from '@mui/material/CardHeader';
+import CardContent from '@mui/material/CardContent';
+import CardActions from '@mui/material/CardActions';
 
 export default class Home extends Component {
     render() {
@@ -16,8 +19,8 @@ export default class Home extends Component {
                    
                 </CardContent>
                 <CardActions>
-                    <Button raised color="primary" component={Link} to="new-payee">New Payee</Button><br/>
-                    <Button  raised color="accent" component={Link} to="payees">Existing Payee</Button>
+                    <Button variant="contained" color="primary" component={Link} to="new-payee">New Payee</Button><br/>
+                    <Button variant="contained" color="secondary" component={Link} to="payees">Existing Payee</Button>
                 </CardActions>
 
             </Card>
